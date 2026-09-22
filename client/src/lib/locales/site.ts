@@ -65,6 +65,7 @@ export const siteFr = {
     c2: { title: "Les *sacrements*.", text: "Baptêmes, mariages, préparation à la première communion et à la confirmation, onction des malades : la communauté accompagne les grandes étapes de la vie chrétienne.", more: "Découvrir les sacrements" },
     c3: { title: "Le *patrimoine*.", text: "Statue miraculeuse du XIIe siècle, chœur gothique, porche Renaissance : le sanctuaire est aussi un chef-d'œuvre de l'art breton, à visiter librement chaque jour.", more: "L'histoire du lieu" },
   },
+  featured: { eyebrow: "À la une", details: "Voir le détail", contact: "S'inscrire · nous contacter" },
   events: {
     eyebrowUpcoming: "— Prochaines célébrations —",
     titleUpcoming: "Les *rendez-vous* à venir.",
@@ -241,6 +242,7 @@ export const siteEn: typeof siteFr = {
     c2: { title: "The *sacraments*.", text: "Baptisms, weddings, preparation for first communion and confirmation, anointing of the sick: the community accompanies the great stages of Christian life.", more: "Discover the sacraments" },
     c3: { title: "The *heritage*.", text: "A miraculous 12th-century statue, a Gothic choir, a Renaissance porch: the sanctuary is also a masterpiece of Breton art, open to visitors every day.", more: "The history of the place" },
   },
+  featured: { eyebrow: "Featured", details: "See details", contact: "Register · contact us" },
   events: { eyebrowUpcoming: "— Upcoming celebrations —", titleUpcoming: "*Upcoming* events.", eyebrowPast: "— Celebrations —", titlePast: "Events at the *sanctuary*.", empty: "No event is scheduled at the moment.", details: "Details", all: "See the calendar", interested: "Interested in this event?", contact: "Contact us", back: "Back to events" },
   historyTeaser: { eyebrow: "History", title: "The statue found in the *oak trunk*.", more: "Read the full history" },
   dual: {
@@ -363,6 +365,7 @@ export const siteDe: typeof siteFr = {
     c2: { title: "Die *Sakramente*.", text: "Taufen, Trauungen, Vorbereitung auf Erstkommunion und Firmung, Krankensalbung: Die Gemeinde begleitet die großen Stationen des christlichen Lebens.", more: "Sakramente entdecken" },
     c3: { title: "Das *Erbe*.", text: "Wundertätige Statue aus dem 12. Jahrhundert, gotischer Chor, Renaissance-Vorhalle: Das Heiligtum ist auch ein Meisterwerk bretonischer Kunst, täglich frei zu besichtigen.", more: "Die Geschichte des Ortes" },
   },
+  featured: { eyebrow: "Im Fokus", details: "Details ansehen", contact: "Anmelden · Kontakt" },
   events: { eyebrowUpcoming: "— Kommende Feiern —", titleUpcoming: "Die *nächsten* Termine.", eyebrowPast: "— Feiern —", titlePast: "Termine im *Heiligtum*.", empty: "Derzeit ist keine Veranstaltung geplant.", details: "Details", all: "Zum Kalender", interested: "Interessiert an dieser Veranstaltung?", contact: "Kontakt aufnehmen", back: "Zurück zu den Veranstaltungen" },
   historyTeaser: { eyebrow: "Geschichte", title: "Die Statue im *Stamm der Eiche*.", more: "Die ganze Geschichte lesen" },
   dual: {

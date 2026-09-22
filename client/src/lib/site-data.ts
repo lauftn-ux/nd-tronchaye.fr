@@ -116,6 +116,20 @@ export function pickEvents(events: Event[] | undefined, limit = 4): { list: Even
   return { list: recent, upcoming: false };
 }
 
+// The nearest upcoming (or ongoing) event flagged "featured" in the admin, if any.
+export function pickFeatured(events: Event[] | undefined): Event | undefined {
+  if (!events) return undefined;
+  const today = startOfToday().getTime();
+  return events
+    .filter((e) => e.featured && !Number.isNaN(eventStart(e).getTime()) && atMidnight(eventEnd(e)).getTime() >= today)
+    .sort((a, b) => eventStart(a).getTime() - eventStart(b).getTime())[0];
+}
+
+export function excerpt(text: string, max = 260): string {
+  const first = text.split(/\n\s*\n/)[0].trim();
+  return first.length > max ? first.slice(0, max).replace(/\s+\S*$/, "").trimEnd() + "…" : first;
+}
+
 export function splitEventDate(dateStr: string, lang: string): { main: string; sub: string } {
   const d = new Date(dateStr);
   if (Number.isNaN(d.getTime())) return { main: dateStr, sub: "" };

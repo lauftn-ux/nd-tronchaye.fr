@@ -6,7 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useReveal } from "@/hooks/use-reveal";
 import { em } from "@/lib/em";
 import { multiline, SectionHead } from "@/components/site/Blocks";
-import { CONTACT, HOME_SCHEDULE, formatEventRange, pickEvents, useEvents } from "@/lib/site-data";
+import { CONTACT, HOME_SCHEDULE, excerpt, formatEventRange, longRange, pickEvents, pickFeatured, useEvents } from "@/lib/site-data";
 
 function scrollToHash() {
   const hash = window.location.hash;
@@ -21,6 +21,7 @@ export default function Home() {
   const [location] = useLocation();
   const { data: events, isLoading } = useEvents();
   const { list: eventList, upcoming } = pickEvents(events, 4);
+  const featured = pickFeatured(events);
 
   useReveal([events, language]);
 
@@ -57,6 +58,26 @@ export default function Home() {
         </div>
         <span className="scroll-cue">{t("site.hero.scroll")}</span>
       </section>
+
+      {featured && (
+        <section className="featured" id="a-la-une" aria-labelledby="featured-title">
+          <div className="featured-inner">
+            <Link href={`/events/${featured.id}`} className="featured-media reveal" aria-label={featured.title}>
+              <img src={featured.imageUrl} alt="" loading="lazy" />
+            </Link>
+            <div className="featured-body reveal">
+              <div className="eyebrow leading">{t("site.featured.eyebrow")}</div>
+              <h2 id="featured-title">{featured.title}</h2>
+              <p className="featured-meta">{longRange(featured, language)} · {featured.time}</p>
+              <p className="featured-text">{excerpt(featured.description)}</p>
+              <div className="cta-row">
+                <Link href={`/events/${featured.id}`} className="btn on-dark">{t("site.featured.details")}</Link>
+                <Link href="/contact?motif=information" className="btn-ghost on-dark">{t("site.featured.contact")}</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="welcome">
         <blockquote className="reveal">{em(t("site.welcome.quote"))}</blockquote>
