@@ -8,12 +8,9 @@ import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { useLanguage } from "@/context/LanguageContext";
 import { useReveal } from "@/hooks/use-reveal";
 import { Subhead } from "@/components/site/Blocks";
-import { longDate, pickEvents, regularCelebrations, useEvents } from "@/lib/site-data";
+import { eventCoversDay, longDate, longRange, pickEvents, regularCelebrations, useEvents } from "@/lib/site-data";
 
 const LOCALES = { fr, en: enUS, de } as const;
-
-const sameDay = (a: Date, b: Date) =>
-  a.getDate() === b.getDate() && a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear();
 
 export default function Calendar() {
   const { t } = useTranslation();
@@ -25,7 +22,7 @@ export default function Calendar() {
   const { list, upcoming } = pickEvents(events, 8);
   useReveal([events, language]);
 
-  const eventsOn = (d: Date): Event[] => (events ?? []).filter((e) => sameDay(new Date(e.date), d));
+  const eventsOn = (d: Date): Event[] => (events ?? []).filter((e) => eventCoversDay(e, d));
   const hasEvent = (d: Date) => eventsOn(d).length > 0;
   const isSunday = (d: Date) => d.getDay() === 0;
   const isNightAdoration = (d: Date) => d.getDay() === 5 && [1, 3].includes(Math.ceil(d.getDate() / 7));
@@ -61,8 +58,8 @@ export default function Calendar() {
               {isLoading && <div className="sk" style={{ height: 60 }} />}
               {!isLoading && list.length === 0 && <p className="note-cat">{t("site.events.empty")}</p>}
               {list.map((e) => (
-                <button type="button" key={e.id} className="item cal-event" onClick={() => jumpTo(e)} aria-label={`${e.title} — ${longDate(e.date, language)}`}>
-                  <div className="d">{e.title}<small>{longDate(e.date, language)} · {e.time}</small></div>
+                <button type="button" key={e.id} className="item cal-event" onClick={() => jumpTo(e)} aria-label={`${e.title} — ${longRange(e, language)}`}>
+                  <div className="d">{e.title}<small>{longRange(e, language)} · {e.time}</small></div>
                   <div className="h">→</div>
                 </button>
               ))}

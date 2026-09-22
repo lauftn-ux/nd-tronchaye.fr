@@ -75,10 +75,17 @@ const eventFormSchema = z.object({
   date: z.date({
     required_error: "Veuillez sélectionner une date",
   }),
+  endDate: z.date().optional().nullable(),
   time: z.string().min(1, "Veuillez spécifier l'heure"),
-  imageUrl: z.string().url("Veuillez entrer une URL valide"),
+  imageUrl: z
+    .string()
+    .min(1, "Veuillez indiquer une image")
+    .refine((v) => /^https?:\/\//i.test(v) || v.startsWith("/"), "URL complète (https://…) ou chemin du site (ex: /events/affiche.webp)"),
   type: z.string().min(1, "Veuillez sélectionner un type"),
   featured: z.boolean().default(false),
+}).refine((v) => !v.endDate || v.endDate >= v.date, {
+  message: "La date de fin doit être postérieure ou égale à la date de début",
+  path: ["endDate"],
 });
 
 // Schéma de formulaire pour les événements spéciaux
@@ -131,6 +138,7 @@ export default function AdminEvents() {
       title: "",
       description: "",
       date: new Date(),
+      endDate: null,
       time: "",
       imageUrl: "",
       type: "general",
@@ -164,6 +172,7 @@ export default function AdminEvents() {
       const formattedData = {
         ...data,
         date: format(data.date, 'yyyy-MM-dd'),
+        endDate: data.endDate ? format(data.endDate, 'yyyy-MM-dd') : null,
       };
       const res = await apiRequest("POST", "/api/admin/events", formattedData);
       return await res.json();
@@ -193,6 +202,7 @@ export default function AdminEvents() {
       const formattedData = {
         ...data.data,
         date: data.data.date ? format(data.data.date, 'yyyy-MM-dd') : undefined,
+        endDate: data.data.endDate ? format(data.data.endDate, 'yyyy-MM-dd') : null,
       };
       const res = await apiRequest("PUT", `/api/admin/events/${data.id}`, formattedData);
       return await res.json();
@@ -381,6 +391,7 @@ export default function AdminEvents() {
       title: event.title,
       description: event.description,
       date: new Date(event.date),
+      endDate: event.endDate ? new Date(event.endDate) : null,
       time: event.time,
       imageUrl: event.imageUrl,
       type: event.type || "general",
@@ -472,13 +483,46 @@ export default function AdminEvents() {
                         </FormItem>
                       )}
                     />
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-3 gap-4">
+                      <FormField
+                        control={eventForm.control}
+                        name="endDate"
+                        render={({ field }) => (
+                          <FormItem className="flex flex-col col-start-2">
+                            <FormLabel>Date de fin <span className="text-muted-foreground font-normal">(optionnelle)</span></FormLabel>
+                            <Popover>
+                              <PopoverTrigger asChild>
+                                <FormControl>
+                                  <Button variant="outline" className="w-full pl-3 text-left font-normal">
+                                    {field.value ? format(field.value, "PPP", { locale: fr }) : <span>Même jour</span>}
+                                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                  </Button>
+                                </FormControl>
+                              </PopoverTrigger>
+                              <PopoverContent className="w-auto p-0" align="start">
+                                <Calendar
+                                  mode="single"
+                                  selected={field.value ?? undefined}
+                                  onSelect={(d) => field.onChange(d ?? null)}
+                                  initialFocus
+                                />
+                                <div className="p-2 border-t">
+                                  <Button type="button" variant="ghost" size="sm" className="w-full" onClick={() => field.onChange(null)}>
+                                    Effacer (événement sur un seul jour)
+                                  </Button>
+                                </div>
+                              </PopoverContent>
+                            </Popover>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
                       <FormField
                         control={eventForm.control}
                         name="date"
                         render={({ field }) => (
-                          <FormItem className="flex flex-col">
-                            <FormLabel>Date</FormLabel>
+                          <FormItem className="flex flex-col row-start-1 col-start-1">
+                            <FormLabel>Date de début</FormLabel>
                             <Popover>
                               <PopoverTrigger asChild>
                                 <FormControl>
@@ -529,9 +573,9 @@ export default function AdminEvents() {
                       name="imageUrl"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>URL de l'image</FormLabel>
+                          <FormLabel>Image (URL ou chemin du site)</FormLabel>
                           <FormControl>
-                            <Input placeholder="https://exemple.com/image.jpg" {...field} />
+                            <Input placeholder="https://exemple.com/image.jpg ou /events/affiche.webp" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -611,7 +655,8 @@ export default function AdminEvents() {
                       <div>
                         <h3 className="text-lg font-semibold">{event.title}</h3>
                         <p className="text-sm text-gray-500">
-                          {new Date(event.date).toLocaleDateString()} • {event.time}
+                          {new Date(event.date).toLocaleDateString()}
+                          {event.endDate ? ` → ${new Date(event.endDate).toLocaleDateString()}` : ""} • {event.time}
                         </p>
                       </div>
                       <div className="flex space-x-2">

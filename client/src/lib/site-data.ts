@@ -78,16 +78,41 @@ export function startOfToday(): Date {
   return d;
 }
 
-// Returns upcoming events sorted ascending; if none, the most recent ones descending.
+const atMidnight = (d: Date) => { const c = new Date(d); c.setHours(0, 0, 0, 0); return c; };
+
+export function eventStart(e: Event): Date {
+  return new Date(e.date);
+}
+
+// Falls back to the start date when no (valid) end date is set.
+export function eventEnd(e: Event): Date {
+  const end = e.endDate ? new Date(e.endDate) : NaN;
+  const d = end instanceof Date && !Number.isNaN(end.getTime()) ? end : eventStart(e);
+  return d.getTime() < eventStart(e).getTime() ? eventStart(e) : d;
+}
+
+export function isMultiDay(e: Event): boolean {
+  return atMidnight(eventEnd(e)).getTime() > atMidnight(eventStart(e)).getTime();
+}
+
+export function eventCoversDay(e: Event, day: Date): boolean {
+  const s = atMidnight(eventStart(e)).getTime();
+  if (Number.isNaN(s)) return false;
+  const t = atMidnight(day).getTime();
+  return t >= s && t <= atMidnight(eventEnd(e)).getTime();
+}
+
+// Returns events that are upcoming or still running, sorted by start date;
+// if none, the most recent ones descending.
 export function pickEvents(events: Event[] | undefined, limit = 4): { list: Event[]; upcoming: boolean } {
   if (!events || events.length === 0) return { list: [], upcoming: true };
   const today = startOfToday().getTime();
   const withDate = events
-    .map((e) => ({ e, t: new Date(e.date).getTime() }))
-    .filter((x) => !Number.isNaN(x.t));
-  const upcoming = withDate.filter((x) => x.t >= today).sort((a, b) => a.t - b.t);
+    .map((e) => ({ e, start: eventStart(e).getTime(), end: atMidnight(eventEnd(e)).getTime() }))
+    .filter((x) => !Number.isNaN(x.start));
+  const upcoming = withDate.filter((x) => x.end >= today).sort((a, b) => a.start - b.start);
   if (upcoming.length > 0) return { list: upcoming.slice(0, limit).map((x) => x.e), upcoming: true };
-  const recent = withDate.sort((a, b) => b.t - a.t).slice(0, limit).map((x) => x.e);
+  const recent = withDate.sort((a, b) => b.start - a.start).slice(0, limit).map((x) => x.e);
   return { list: recent, upcoming: false };
 }
 
@@ -99,10 +124,29 @@ export function splitEventDate(dateStr: string, lang: string): { main: string; s
   return { main, sub };
 }
 
+// "6 → 7 oct." / "mardi → mercredi" for multi-day events, otherwise splitEventDate().
+export function formatEventRange(e: Event, lang: string): { main: string; sub: string } {
+  if (!isMultiDay(e)) return splitEventDate(e.date, lang);
+  const s = eventStart(e), en = eventEnd(e);
+  const weekday = (d: Date) => new Intl.DateTimeFormat(lang, { weekday: "long" }).format(d);
+  const sub = `${weekday(s)} → ${weekday(en)}`;
+  if (s.getMonth() === en.getMonth() && s.getFullYear() === en.getFullYear()) {
+    const day = (d: Date) => new Intl.DateTimeFormat(lang, { day: "numeric" }).format(d);
+    const month = new Intl.DateTimeFormat(lang, { month: "short" }).format(s);
+    return { main: `${day(s)} → ${day(en)} ${month}`, sub };
+  }
+  return { main: `${splitEventDate(e.date, lang).main} → ${splitEventDate(eventEnd(e).toISOString(), lang).main}`, sub };
+}
+
 export function longDate(dateStr: string, lang: string): string {
   const d = new Date(dateStr);
   if (Number.isNaN(d.getTime())) return dateStr;
   return new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+}
+
+export function longRange(e: Event, lang: string): string {
+  if (!isMultiDay(e)) return longDate(e.date, lang);
+  return `${longDate(e.date, lang)} → ${longDate(eventEnd(e).toISOString(), lang)}`;
 }
 
 // "15 août 2023" → { num: "15", rest: "août 2023" }; anything else → { num: "", rest: raw }

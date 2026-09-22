@@ -6,7 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useReveal } from "@/hooks/use-reveal";
 import { em } from "@/lib/em";
 import { multiline, SectionHead } from "@/components/site/Blocks";
-import { CONTACT, HOME_SCHEDULE, pickEvents, splitEventDate, useEvents } from "@/lib/site-data";
+import { CONTACT, HOME_SCHEDULE, formatEventRange, pickEvents, useEvents } from "@/lib/site-data";
 
 function scrollToHash() {
   const hash = window.location.hash;
@@ -121,7 +121,7 @@ export default function Home() {
             {isLoading && [0, 1, 2].map((i) => <div key={i} className="event-row"><div className="sk" style={{ height: 22, width: 90 }} /><div className="sk" style={{ height: 22, width: "60%" }} /><div /><div /></div>)}
             {!isLoading && eventList.length === 0 && <p className="empty-note">{t("site.events.empty")}</p>}
             {eventList.map((ev) => {
-              const d = splitEventDate(ev.date, language);
+              const d = formatEventRange(ev, language);
               return (
                 <Link key={ev.id} href={`/events/${ev.id}`} className="event-row reveal">
                   <div className="date">{d.main}<small>{d.sub}</small></div>

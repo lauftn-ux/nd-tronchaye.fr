@@ -22,6 +22,7 @@ export const events = pgTable("events", {
   title: text("title").notNull(),
   description: text("description").notNull(),
   date: varchar("date", { length: 50 }).notNull(),
+  endDate: varchar("end_date", { length: 50 }),
   time: varchar("time", { length: 50 }).notNull(),
   imageUrl: text("image_url").notNull(),
   type: varchar("type", { length: 50 }).default("general").notNull(), // general, religious-feast, adoration, pilgrimage

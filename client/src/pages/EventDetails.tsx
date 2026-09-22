@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet";
 import type { Event } from "@shared/schema";
 import { useLanguage } from "@/context/LanguageContext";
-import { longDate } from "@/lib/site-data";
+import { longRange } from "@/lib/site-data";
 
 export default function EventDetails() {
   const { id } = useParams<{ id: string }>();
@@ -35,7 +35,7 @@ export default function EventDetails() {
       {event && (
         <>
           <Helmet><title>{event.title} — Notre-Dame de la Tronchaye</title></Helmet>
-          <div className="eyebrow leading" style={{ marginBottom: 16 }}>{longDate(event.date, language)} · {event.time}</div>
+          <div className="eyebrow leading" style={{ marginBottom: 16 }}>{longRange(event, language)} · {event.time}</div>
           <h1>{event.title}</h1>
           {event.imageUrl && (
             <figure style={{ margin: "32px 0", aspectRatio: "3/2", overflow: "hidden", background: "var(--paper2)" }}>
