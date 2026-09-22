@@ -12,3 +12,4 @@ vite.config.ts.*
 cookies.txt
 *.pem
 .vercel
+.claude/launch.json

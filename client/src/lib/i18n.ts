@@ -1,5 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { siteFr, siteEn, siteDe } from './locales/site';
 
 // English translations
 const en = {
@@ -741,9 +742,9 @@ const fr = {
 
 i18n.use(initReactI18next).init({
   resources: {
-    en: { translation: en },
-    de: { translation: de },
-    fr: { translation: fr }
+    en: { translation: { ...en, site: siteEn } },
+    de: { translation: { ...de, site: siteDe } },
+    fr: { translation: { ...fr, site: siteFr } }
   },
   lng: 'fr',
   fallbackLng: 'fr',
