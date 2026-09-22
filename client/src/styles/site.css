@@ -680,6 +680,32 @@ footer.site-footer {
 .back-link:hover { color: var(--gold); }
 .back-link::before { content: "←"; }
 .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; vertical-align: middle; }
+.legend-dot.legend-ring { box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+/* Calendrier */
+.cal-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: start; }
+.cal-card { background: #fff; border: 1px solid rgba(28,31,33,.08); padding: 28px; }
+.cal-card .rdp { --rdp-accent-color: var(--ink); margin: 0; font-family: 'Inter', sans-serif; }
+.cal-card .rdp table { table-layout: fixed; }
+.cal-card .rdp .rdp-caption_label { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; font-weight: 400; text-transform: capitalize; }
+.cal-card .rdp .rdp-head_cell { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--stone-d); font-weight: 500; }
+.cal-card .rdp .rdp-day { border-radius: 0; font-weight: 300; font-size: 14px; }
+.cal-card .rdp .rdp-day:hover:not(.day-selected) { background: var(--paper2); }
+.cal-card .rdp .rdp-nav_button { border: 1px solid rgba(28,31,33,.15); border-radius: 0; opacity: .7; }
+.cal-card .rdp .day-sunday { color: var(--marian); font-weight: 600; }
+.cal-card .rdp .day-adoration { color: var(--gold); font-weight: 600; }
+.cal-card .rdp .day-event { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.cal-card .rdp .day-today { background: var(--paper2); }
+.cal-card .rdp .day-selected, .cal-card .rdp .day-selected:hover { background: var(--ink) !important; color: var(--paper) !important; box-shadow: none; }
+.cal-card .rdp .rdp-day_outside { opacity: .35; }
+.cal-detail { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(28,31,33,.12); }
+.cal-detail h4 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; margin-bottom: 12px; text-transform: capitalize; }
+.reg-cat .cal-event { width: 100%; text-align: left; cursor: pointer; transition: padding-left .2s; }
+.reg-cat .cal-event:hover { padding-left: 8px; }
+.reg-cat .cal-event:hover .h { color: var(--gold); }
+.reg-cat .cal-event .d { color: var(--ink); font-size: 15px; font-family: 'Cormorant Garamond', serif; }
+.reg-cat .cal-event .d small { font-family: 'Inter', sans-serif; text-transform: none; letter-spacing: 0; color: var(--stone-d); font-size: 12px; }
+@media (max-width: 900px) { .cal-grid { grid-template-columns: 1fr; gap: 32px; } .cal-card { padding: 16px; } }
 
 /* ==========================================================================
    Responsive

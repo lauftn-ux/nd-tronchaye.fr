@@ -189,7 +189,12 @@ export const siteFr = {
     intentionText: "Vous pouvez confier une intention de prière — pour un proche, une épreuve, une action de grâce — qui sera portée lors des messes et des temps d'adoration.",
     intentionCta: "Envoyer une intention",
   },
-  calendar: { eyebrow: "— Calendrier —", title: "Le *calendrier* des célébrations.", lede: "Parcourez le calendrier pour retrouver les événements du sanctuaire, les dimanches et les temps d'adoration nocturne." },
+  calendar: {
+    eyebrow: "— Calendrier —", title: "Le *calendrier* des célébrations.",
+    lede: "Parcourez le calendrier pour retrouver les événements du sanctuaire, les dimanches et les temps d'adoration nocturne.",
+    pastNote: "Aucune date à venir pour l'instant — cliquez sur un événement pour l'afficher dans le calendrier.",
+    sundayHint: "Messe dominicale à 11h00.", adorationHint: "Adoration nocturne de 20h à 23h.",
+  },
   notFound: { eyebrow: "— 404 —", title: "Cette page n'existe *pas*.", text: "Le lien que vous avez suivi est peut-être ancien. Retrouvez l'essentiel depuis la page d'accueil.", cta: "Retour à l'accueil" },
 };
 
@@ -308,7 +313,12 @@ export const siteEn: typeof siteFr = {
     mapEyebrow: "— Find us —", mapTitle: "In the heart of *Rochefort-en-Terre*.", mapText: "The sanctuary stands in the medieval town, listed among the most beautiful villages of France. Parking nearby.", mapOpen: "Open in OpenStreetMap",
     intentionEyebrow: "— Prayer intention —", intentionTitle: "Entrust an *intention* to the community.", intentionText: "You may entrust a prayer intention — for a loved one, a trial, a thanksgiving — which will be carried during Masses and times of adoration.", intentionCta: "Send an intention",
   },
-  calendar: { eyebrow: "— Calendar —", title: "The *calendar* of celebrations.", lede: "Browse the calendar to find the sanctuary's events, Sundays and night adoration times." },
+  calendar: {
+    eyebrow: "— Calendar —", title: "The *calendar* of celebrations.",
+    lede: "Browse the calendar to find the sanctuary's events, Sundays and night adoration times.",
+    pastNote: "No upcoming date yet — click an event to show it in the calendar.",
+    sundayHint: "Sunday Mass at 11am.", adorationHint: "Night adoration from 8pm to 11pm.",
+  },
   notFound: { eyebrow: "— 404 —", title: "This page does *not* exist.", text: "The link you followed may be outdated. Find what you need from the home page.", cta: "Back to home" },
 };
 
@@ -424,6 +434,11 @@ export const siteDe: typeof siteFr = {
     mapEyebrow: "— Anfahrt —", mapTitle: "Im Herzen von *Rochefort-en-Terre*.", mapText: "Das Heiligtum liegt in der mittelalterlichen Stadt, die zu den schönsten Dörfern Frankreichs zählt. Parkplätze in der Nähe.", mapOpen: "In OpenStreetMap öffnen",
     intentionEyebrow: "— Gebetsanliegen —", intentionTitle: "Ein *Anliegen* der Gemeinschaft anvertrauen.", intentionText: "Sie können ein Gebetsanliegen anvertrauen – für einen Angehörigen, eine Prüfung, einen Dank – das in den Messen und Anbetungszeiten mitgetragen wird.", intentionCta: "Anliegen senden",
   },
-  calendar: { eyebrow: "— Kalender —", title: "Der *Kalender* der Feiern.", lede: "Durchsuchen Sie den Kalender nach Veranstaltungen des Heiligtums, Sonntagen und Nachtanbetungen." },
+  calendar: {
+    eyebrow: "— Kalender —", title: "Der *Kalender* der Feiern.",
+    lede: "Durchsuchen Sie den Kalender nach Veranstaltungen des Heiligtums, Sonntagen und Nachtanbetungen.",
+    pastNote: "Noch kein kommender Termin – klicken Sie auf eine Veranstaltung, um sie im Kalender anzuzeigen.",
+    sundayHint: "Sonntagsmesse um 11 Uhr.", adorationHint: "Nachtanbetung von 20 bis 23 Uhr.",
+  },
   notFound: { eyebrow: "— 404 —", title: "Diese Seite existiert *nicht*.", text: "Der Link, dem Sie gefolgt sind, ist vielleicht veraltet. Auf der Startseite finden Sie das Wesentliche.", cta: "Zur Startseite" },
 };
