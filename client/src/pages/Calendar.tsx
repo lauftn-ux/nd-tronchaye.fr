@@ -8,7 +8,7 @@ import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { useLanguage } from "@/context/LanguageContext";
 import { useReveal } from "@/hooks/use-reveal";
 import { Subhead } from "@/components/site/Blocks";
-import { longDate, pickEvents, useEvents } from "@/lib/site-data";
+import { longDate, pickEvents, regularCelebrations, useEvents } from "@/lib/site-data";
 
 const LOCALES = { fr, en: enUS, de } as const;
 
@@ -87,18 +87,37 @@ export default function Calendar() {
             {date && (
               <div className="cal-detail">
                 <h4>{longDate(date.toISOString(), language)}</h4>
-                {eventsOn(date).length > 0 ? (
-                  eventsOn(date).map((e) => (
-                    <Link key={e.id} href={`/events/${e.id}`} className="event-row" style={{ gridTemplateColumns: "1fr auto" }}>
-                      <div className="title">{e.title}<small>{e.time} — {e.description.slice(0, 140)}{e.description.length > 140 ? "…" : ""}</small></div>
-                      <div className="go">{t("site.events.details")}</div>
-                    </Link>
-                  ))
-                ) : (
-                  <p className="empty-note" style={{ padding: 0 }}>
-                    {isSunday(date) ? t("site.calendar.sundayHint") : isNightAdoration(date) ? t("site.calendar.adorationHint") : t("calendar.noEventsForDate")}
-                  </p>
-                )}
+
+                <div className="cal-regular">
+                  <div className="k">{t("site.calendar.regularTitle")}</div>
+                  {regularCelebrations(date).length === 0 ? (
+                    <p className="empty-note" style={{ padding: "6px 0 0" }}>{t("site.calendar.noRegular")}</p>
+                  ) : (
+                    regularCelebrations(date).map((c, i) => (
+                      <div className="item" key={i}>
+                        <div className="d">
+                          {t(`site.schedule.${c.type}`)}
+                          {c.note && <small>{t(`site.schedule.${c.note}`)}</small>}
+                        </div>
+                        <div className="h">{c.time}</div>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                <div className="cal-regular" style={{ marginTop: 20 }}>
+                  <div className="k">{t("events.title")}</div>
+                  {eventsOn(date).length > 0 ? (
+                    eventsOn(date).map((e) => (
+                      <Link key={e.id} href={`/events/${e.id}`} className="event-row" style={{ gridTemplateColumns: "1fr auto" }}>
+                        <div className="title">{e.title}<small>{e.time} — {e.description.slice(0, 140)}{e.description.length > 140 ? "…" : ""}</small></div>
+                        <div className="go">{t("site.events.details")}</div>
+                      </Link>
+                    ))
+                  ) : (
+                    <p className="empty-note" style={{ padding: "6px 0 0" }}>{t("calendar.noEventsForDate")}</p>
+                  )}
+                </div>
               </div>
             )}
           </div>

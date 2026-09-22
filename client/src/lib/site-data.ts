@@ -46,6 +46,22 @@ export const HOME_SCHEDULE: ScheduleRow[] = [
   { day: "days.saturday", type: "types.rosary", time: "~9h45" },
 ];
 
+// Regular celebrations for a given calendar day (i18n keys under site.schedule.*).
+export function regularCelebrations(d: Date): { type: string; time: string; note?: string }[] {
+  const dow = d.getDay(); // 0 = Sunday
+  const nth = Math.ceil(d.getDate() / 7);
+  const out: { type: string; time: string; note?: string }[] = [];
+  if (dow === 0) out.push({ type: "types.sundayMass", time: "11h00" });
+  if ([2, 3, 5, 6].includes(dow)) out.push({ type: "types.weekdayMass", time: "9h00" });
+  if (dow === 4) {
+    out.push({ type: "types.eveningMass", time: "18h00" });
+    out.push({ type: "types.adoration", time: "18h45", note: "notes.afterEveningMass" });
+  }
+  if (dow === 6) out.push({ type: "types.rosary", time: "~9h45", note: "notes.afterMass" });
+  if (dow === 5 && (nth === 1 || nth === 3)) out.push({ type: "types.nightAdoration", time: "20h → 23h" });
+  return out;
+}
+
 export function useEvents() {
   return useQuery<Event[]>({ queryKey: ["/api/events"] });
 }

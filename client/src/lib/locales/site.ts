@@ -194,6 +194,7 @@ export const siteFr = {
     lede: "Parcourez le calendrier pour retrouver les événements du sanctuaire, les dimanches et les temps d'adoration nocturne.",
     pastNote: "Aucune date à venir pour l'instant — cliquez sur un événement pour l'afficher dans le calendrier.",
     sundayHint: "Messe dominicale à 11h00.", adorationHint: "Adoration nocturne de 20h à 23h.",
+    regularTitle: "Célébrations régulières", noRegular: "Pas de célébration régulière ce jour (l'église reste ouverte à la visite).",
   },
   notFound: { eyebrow: "— 404 —", title: "Cette page n'existe *pas*.", text: "Le lien que vous avez suivi est peut-être ancien. Retrouvez l'essentiel depuis la page d'accueil.", cta: "Retour à l'accueil" },
 };
@@ -318,6 +319,7 @@ export const siteEn: typeof siteFr = {
     lede: "Browse the calendar to find the sanctuary's events, Sundays and night adoration times.",
     pastNote: "No upcoming date yet — click an event to show it in the calendar.",
     sundayHint: "Sunday Mass at 11am.", adorationHint: "Night adoration from 8pm to 11pm.",
+    regularTitle: "Regular celebrations", noRegular: "No regular celebration on this day (the church remains open to visitors).",
   },
   notFound: { eyebrow: "— 404 —", title: "This page does *not* exist.", text: "The link you followed may be outdated. Find what you need from the home page.", cta: "Back to home" },
 };
@@ -439,6 +441,7 @@ export const siteDe: typeof siteFr = {
     lede: "Durchsuchen Sie den Kalender nach Veranstaltungen des Heiligtums, Sonntagen und Nachtanbetungen.",
     pastNote: "Noch kein kommender Termin – klicken Sie auf eine Veranstaltung, um sie im Kalender anzuzeigen.",
     sundayHint: "Sonntagsmesse um 11 Uhr.", adorationHint: "Nachtanbetung von 20 bis 23 Uhr.",
+    regularTitle: "Regelmäßige Feiern", noRegular: "Keine regelmäßige Feier an diesem Tag (die Kirche bleibt für Besucher geöffnet).",
   },
   notFound: { eyebrow: "— 404 —", title: "Diese Seite existiert *nicht*.", text: "Der Link, dem Sie gefolgt sind, ist vielleicht veraltet. Auf der Startseite finden Sie das Wesentliche.", cta: "Zur Startseite" },
 };
