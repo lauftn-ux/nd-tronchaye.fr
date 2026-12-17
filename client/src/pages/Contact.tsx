@@ -7,7 +7,7 @@ import { useReveal } from "@/hooks/use-reveal";
 import { em } from "@/lib/em";
 import { multiline, Subhead, SectionHead } from "@/components/site/Blocks";
 import { apiRequest } from "@/lib/queryClient";
-import { CONTACT } from "@/lib/site-data";
+import { RECTOR, CONTACT } from "@/lib/site-data";
 
 const SUBJECTS = ["information", "baptism", "marriage", "funeral", "confession", "anointing", "intention", "donation", "mass", "visit", "other"] as const;
 type Subject = (typeof SUBJECTS)[number];
@@ -81,6 +81,10 @@ export default function Contact() {
           <h2>{multiline(t("site.contact.infoTitle"))}</h2>
           <p className="intro">{t("site.contact.infoIntro")}</p>
 
+          <div className="info-block">
+            <div className="k">{t("site.contact.rector")}</div>
+            <div className="v">{RECTOR}</div>
+          </div>
           <div className="info-block">
             <div className="k">{t("site.contact.address")}</div>
             <div className="v">{CONTACT.addressLine1}</div>

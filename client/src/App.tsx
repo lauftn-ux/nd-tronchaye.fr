@@ -19,6 +19,8 @@ import Gallery from "@/pages/Gallery";
 import Contact from "@/pages/Contact";
 import Calendar from "@/pages/Calendar";
 import EventDetails from "@/pages/EventDetails";
+import News from "@/pages/News";
+import { LegalNotice, Privacy } from "@/pages/Legal";
 import AdminLogin from "@/pages/AdminLogin";
 import AdminEvents from "@/pages/AdminEvents";
 import NotFound from "@/pages/not-found";
@@ -36,7 +38,11 @@ function PublicRouter() {
       <Route path="/contact" component={Contact} />
       <Route path="/calendar" component={Calendar} />
       <Route path="/calendrier" component={Calendar} />
+      <Route path="/actualites" component={News} />
+      <Route path="/news" component={News} />
       <Route path="/events/:id" component={EventDetails} />
+      <Route path="/mentions-legales" component={LegalNotice} />
+      <Route path="/confidentialite" component={Privacy} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -2,7 +2,7 @@
 
 export const siteFr = {
   brand: { name: "Notre-Dame de la Tronchaye", tagline: "Sanctuaire · Rochefort-en-Terre", monogram: "NDT" },
-  nav: { home: "Accueil", history: "Histoire", schedule: "Horaires", sacraments: "Sacrements", gallery: "Galerie", contact: "Contact", calendar: "Calendrier", donate: "Faire un don", menu: "Menu" },
+  nav: { home: "Accueil", news: "Actualités", history: "Histoire", schedule: "Horaires", sacraments: "Sacrements", gallery: "Galerie", contact: "Contact", calendar: "Calendrier", donate: "Faire un don", menu: "Menu" },
   hero: {
     eyebrow: "Sanctuaire marial · depuis le XIIe siècle",
     title: "Un lieu de *prière*\net de *paix*.",
@@ -78,6 +78,17 @@ export const siteFr = {
     contact: "Nous contacter",
     back: "Retour aux événements",
   },
+  news: {
+    eyebrow: "Actualités et événements",
+    title: "La vie du *sanctuaire*.",
+    text: "Célébrations, fêtes, pèlerinages et rencontres : ce qui se prépare à Notre-Dame de la Tronchaye.",
+    recentEyebrow: "Dernières nouvelles",
+    upcoming: "À venir", past: "Déjà passés", read: "Lire la suite",
+    all: "Toutes les actualités", calendar: "Voir le calendrier",
+    empty: "Aucune actualité n'est publiée pour le moment.",
+    pageLede: "Retrouvez ici les célébrations à venir, les fêtes du sanctuaire et les nouvelles de la communauté.",
+    emptyUpcoming: "Aucun événement n'est programmé pour le moment. Les prochaines dates seront annoncées ici.",
+  },
   historyTeaser: {
     eyebrow: "Histoire",
     title: "La statue trouvée dans le *tronc du chêne*.",
@@ -94,7 +105,7 @@ export const siteFr = {
     intentions: "Intentions de prière", donate: "Faire un don", newsletter: "Infolettre", newsletterPlaceholder: "Votre courriel", subscribe: "S'inscrire",
     subscribed: "Merci, votre inscription est enregistrée.", subscribeError: "Inscription impossible — cette adresse est peut-être déjà enregistrée.",
     copyright: "© {{year}} Sanctuaire Notre-Dame de la Tronchaye · Diocèse de Vannes",
-    legal: "Mentions légales · Politique de confidentialité",
+    legal: "Mentions légales", privacy: "Confidentialité", rector: "Recteur :",
     admin: "Administration",
   },
   history: {
@@ -168,7 +179,7 @@ export const siteFr = {
     infoEyebrow: "Coordonnées",
     infoTitle: "Sanctuaire\nNotre-Dame de la *Tronchaye*.",
     infoIntro: "Le secrétariat paroissial vous répond pour toute demande, en semaine comme le week-end.",
-    address: "Adresse", phone: "Téléphone", phoneSub: "Secrétariat paroissial", email: "Courriel", emailSub: "Réponse dans les meilleurs délais",
+    rector: "Recteur du sanctuaire", address: "Adresse", phone: "Téléphone", phoneSub: "Secrétariat paroissial", email: "Courriel", emailSub: "Réponse dans les meilleurs délais",
     opening: "Ouverture de l'église", openingV: "{{week}} · dimanche {{sunday}}", openingSub: "Visite libre en dehors des célébrations",
     formTitle: "Formulaire de *contact*.",
     formIntro: "Merci de préciser le motif de votre demande — nous transmettrons votre message à la personne la mieux placée pour vous répondre.",
@@ -202,7 +213,7 @@ export const siteFr = {
 
 export const siteEn: typeof siteFr = {
   brand: { name: "Notre-Dame de la Tronchaye", tagline: "Sanctuary · Rochefort-en-Terre", monogram: "NDT" },
-  nav: { home: "Home", history: "History", schedule: "Mass times", sacraments: "Sacraments", gallery: "Gallery", contact: "Contact", calendar: "Calendar", donate: "Donate", menu: "Menu" },
+  nav: { home: "Home", news: "News", history: "History", schedule: "Mass times", sacraments: "Sacraments", gallery: "Gallery", contact: "Contact", calendar: "Calendar", donate: "Donate", menu: "Menu" },
   hero: {
     eyebrow: "Marian sanctuary · since the 12th century",
     title: "A place of *prayer*\nand *peace*.",
@@ -244,6 +255,14 @@ export const siteEn: typeof siteFr = {
   },
   featured: { eyebrow: "Featured", details: "See details", contact: "Register · contact us" },
   events: { eyebrowUpcoming: "— Upcoming celebrations —", titleUpcoming: "*Upcoming* events.", eyebrowPast: "— Celebrations —", titlePast: "Events at the *sanctuary*.", empty: "No event is scheduled at the moment.", details: "Details", all: "See the calendar", interested: "Interested in this event?", contact: "Contact us", back: "Back to events" },
+  news: {
+    eyebrow: "News and events", title: "Life at the *sanctuary*.",
+    text: "Celebrations, feasts, pilgrimages and gatherings: what is coming up at Notre-Dame de la Tronchaye.",
+    recentEyebrow: "Latest news", upcoming: "Upcoming", past: "Past", read: "Read more",
+    all: "All news", calendar: "See the calendar", empty: "No news has been published yet.",
+    pageLede: "Upcoming celebrations, feasts of the sanctuary and news from the community.",
+    emptyUpcoming: "No event is scheduled at the moment. Upcoming dates will be announced here.",
+  },
   historyTeaser: { eyebrow: "History", title: "The statue found in the *oak trunk*.", more: "Read the full history" },
   dual: {
     donate: { roman: "i.", title: "Support the *sanctuary*.", text: "The sanctuary lives thanks to the Church's collection, the offerings of the faithful and the generosity of pilgrims. Every gift helps maintain the building and liturgical life.", cta: "Donate" },
@@ -254,7 +273,7 @@ export const siteEn: typeof siteFr = {
     text: "A Marian sanctuary in the heart of historic Brittany. A place of prayer and heritage open every day to the faithful, visitors and pilgrims.",
     col1: "The sanctuary", col2: "Christian life", col3: "Reach us", intentions: "Prayer intentions", donate: "Donate", newsletter: "Newsletter", newsletterPlaceholder: "Your email", subscribe: "Subscribe",
     subscribed: "Thank you, your subscription is recorded.", subscribeError: "Subscription failed — this address may already be registered.",
-    copyright: "© {{year}} Sanctuary of Notre-Dame de la Tronchaye · Diocese of Vannes", legal: "Legal notice · Privacy policy", admin: "Administration",
+    copyright: "© {{year}} Sanctuary of Notre-Dame de la Tronchaye · Diocese of Vannes", legal: "Legal notice", privacy: "Privacy", rector: "Rector:", admin: "Administration",
   },
   history: {
     eyebrow: "— History —", title: "Eight centuries of *faith*,\nstone and *memory*.",
@@ -301,7 +320,7 @@ export const siteEn: typeof siteFr = {
     eyebrow: "— Contact —", title: "*Write* to us,\n*meet* us.",
     lede: "For any question, sacrament request, prayer intention or group visit, the parish office is at your disposal.",
     infoEyebrow: "Contact details", infoTitle: "Sanctuary of\nNotre-Dame de la *Tronchaye*.", infoIntro: "The parish office answers all requests, on weekdays and at weekends.",
-    address: "Address", phone: "Phone", phoneSub: "Parish office", email: "Email", emailSub: "We reply as soon as possible",
+    rector: "Rector of the sanctuary", address: "Address", phone: "Phone", phoneSub: "Parish office", email: "Email", emailSub: "We reply as soon as possible",
     opening: "Church opening hours", openingV: "{{week}} · Sunday {{sunday}}", openingSub: "Free visits outside celebrations",
     formTitle: "Contact *form*.", formIntro: "Please state the reason for your request — we will forward your message to the right person.",
     firstName: "First name", lastName: "Last name", emailField: "Email address", phoneField: "Phone", optional: "(optional)",
@@ -328,7 +347,7 @@ export const siteEn: typeof siteFr = {
 
 export const siteDe: typeof siteFr = {
   brand: { name: "Notre-Dame de la Tronchaye", tagline: "Heiligtum · Rochefort-en-Terre", monogram: "NDT" },
-  nav: { home: "Startseite", history: "Geschichte", schedule: "Gottesdienste", sacraments: "Sakramente", gallery: "Galerie", contact: "Kontakt", calendar: "Kalender", donate: "Spenden", menu: "Menü" },
+  nav: { home: "Startseite", news: "Aktuelles", history: "Geschichte", schedule: "Gottesdienste", sacraments: "Sakramente", gallery: "Galerie", contact: "Kontakt", calendar: "Kalender", donate: "Spenden", menu: "Menü" },
   hero: {
     eyebrow: "Marienheiligtum · seit dem 12. Jahrhundert",
     title: "Ein Ort des *Gebets*\nund des *Friedens*.",
@@ -367,6 +386,14 @@ export const siteDe: typeof siteFr = {
   },
   featured: { eyebrow: "Im Fokus", details: "Details ansehen", contact: "Anmelden · Kontakt" },
   events: { eyebrowUpcoming: "— Kommende Feiern —", titleUpcoming: "Die *nächsten* Termine.", eyebrowPast: "— Feiern —", titlePast: "Termine im *Heiligtum*.", empty: "Derzeit ist keine Veranstaltung geplant.", details: "Details", all: "Zum Kalender", interested: "Interessiert an dieser Veranstaltung?", contact: "Kontakt aufnehmen", back: "Zurück zu den Veranstaltungen" },
+  news: {
+    eyebrow: "Aktuelles und Termine", title: "Das Leben im *Heiligtum*.",
+    text: "Feiern, Feste, Wallfahrten und Begegnungen: was in Notre-Dame de la Tronchaye bevorsteht.",
+    recentEyebrow: "Neueste Meldungen", upcoming: "Demnächst", past: "Vergangen", read: "Weiterlesen",
+    all: "Alle Meldungen", calendar: "Zum Kalender", empty: "Derzeit sind keine Meldungen veröffentlicht.",
+    pageLede: "Kommende Feiern, Feste des Heiligtums und Neuigkeiten aus der Gemeinschaft.",
+    emptyUpcoming: "Derzeit ist keine Veranstaltung geplant. Neue Termine werden hier angekündigt.",
+  },
   historyTeaser: { eyebrow: "Geschichte", title: "Die Statue im *Stamm der Eiche*.", more: "Die ganze Geschichte lesen" },
   dual: {
     donate: { roman: "i.", title: "Das *Heiligtum* unterstützen.", text: "Das Heiligtum lebt vom Kirchenbeitrag, den Gaben der Gläubigen und der Großzügigkeit der Pilger. Jede Spende trägt zum Erhalt des Gebäudes und zum liturgischen Leben bei.", cta: "Spenden" },
@@ -377,7 +404,7 @@ export const siteDe: typeof siteFr = {
     text: "Ein Marienheiligtum im Herzen der historischen Bretagne. Ein Ort des Gebets und des Kulturerbes, täglich offen für Gläubige, Besucher und Pilger.",
     col1: "Das Heiligtum", col2: "Christliches Leben", col3: "Kontakt", intentions: "Gebetsanliegen", donate: "Spenden", newsletter: "Newsletter", newsletterPlaceholder: "Ihre E-Mail", subscribe: "Anmelden",
     subscribed: "Danke, Ihre Anmeldung ist gespeichert.", subscribeError: "Anmeldung fehlgeschlagen – diese Adresse ist möglicherweise bereits registriert.",
-    copyright: "© {{year}} Heiligtum Notre-Dame de la Tronchaye · Diözese Vannes", legal: "Impressum · Datenschutz", admin: "Verwaltung",
+    copyright: "© {{year}} Heiligtum Notre-Dame de la Tronchaye · Diözese Vannes", legal: "Impressum", privacy: "Datenschutz", rector: "Rektor:", admin: "Verwaltung",
   },
   history: {
     eyebrow: "— Geschichte —", title: "Acht Jahrhunderte *Glaube*,\nStein und *Erinnerung*.",
@@ -424,7 +451,7 @@ export const siteDe: typeof siteFr = {
     eyebrow: "— Kontakt —", title: "Uns *schreiben*,\nuns *treffen*.",
     lede: "Für Fragen, Sakramentenanfragen, Gebetsanliegen oder Gruppenbesuche steht Ihnen das Pfarrbüro zur Verfügung.",
     infoEyebrow: "Kontaktdaten", infoTitle: "Heiligtum\nNotre-Dame de la *Tronchaye*.", infoIntro: "Das Pfarrbüro beantwortet alle Anfragen, werktags wie am Wochenende.",
-    address: "Adresse", phone: "Telefon", phoneSub: "Pfarrbüro", email: "E-Mail", emailSub: "Antwort so bald wie möglich",
+    rector: "Rektor des Heiligtums", address: "Adresse", phone: "Telefon", phoneSub: "Pfarrbüro", email: "E-Mail", emailSub: "Antwort so bald wie möglich",
     opening: "Öffnungszeiten der Kirche", openingV: "{{week}} · Sonntag {{sunday}}", openingSub: "Freie Besichtigung außerhalb der Gottesdienste",
     formTitle: "Kontakt*formular*.", formIntro: "Bitte geben Sie den Grund Ihrer Anfrage an – wir leiten Ihre Nachricht an die richtige Person weiter.",
     firstName: "Vorname", lastName: "Nachname", emailField: "E-Mail-Adresse", phoneField: "Telefon", optional: "(optional)",

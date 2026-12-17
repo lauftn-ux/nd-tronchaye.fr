@@ -3,8 +3,9 @@ import { Link, useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import LangSwitch from "./LangSwitch";
 
-const ITEMS: { href: string; key: string; match: string[] }[] = [
+const ITEMS: { href: string; key: string; match: string[]; prefix?: string }[] = [
   { href: "/", key: "home", match: ["/"] },
+  { href: "/actualites", key: "news", match: ["/actualites", "/news"], prefix: "/events/" },
   { href: "/histoire", key: "history", match: ["/histoire", "/history"] },
   { href: "/horaires", key: "schedule", match: ["/horaires", "/calendar", "/calendrier"] },
   { href: "/sacrements", key: "sacraments", match: ["/sacrements"] },
@@ -48,7 +49,7 @@ export default function SiteNav() {
 
       <nav className="menu" aria-label="Navigation principale">
         {ITEMS.map((it) => (
-          <Link key={it.key} href={it.href} className={it.match.includes(location) ? "active" : ""}>
+          <Link key={it.key} href={it.href} className={it.match.includes(location) || (it.prefix && location.startsWith(it.prefix)) ? "active" : ""}>
             {t(`site.nav.${it.key}`)}
           </Link>
         ))}

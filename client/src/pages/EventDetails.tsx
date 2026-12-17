@@ -19,7 +19,7 @@ export default function EventDetails() {
 
   return (
     <div className="plain-page">
-      <Link href="/calendar" className="back-link">{t("site.events.back")}</Link>
+      <Link href="/actualites" className="back-link">{t("site.events.back")}</Link>
 
       {isLoading && (
         <>
