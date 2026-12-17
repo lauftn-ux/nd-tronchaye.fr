@@ -6,6 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useReveal } from "@/hooks/use-reveal";
 import { em } from "@/lib/em";
 import { multiline, SectionHead } from "@/components/site/Blocks";
+import { NoelHeroCard } from "@/components/site/Noel";
 import { CONTACT, HOME_SCHEDULE, excerpt, formatEventRange, longRange, pickEvents, pickFeatured, useEvents } from "@/lib/site-data";
 
 function scrollToHash() {
@@ -43,6 +44,7 @@ export default function Home() {
           <img src="/IMG_9328.webp" alt="" className="hero-img" {...{ fetchpriority: "high" }} />
         </div>
         <div className="content">
+          <NoelHeroCard />
           <div className="eyebrow">{t("site.hero.eyebrow")}</div>
           <h1>{multiline(t("site.hero.title"))}</h1>
           <p className="lede">{t("site.hero.lede")}</p>
