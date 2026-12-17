@@ -2,6 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import type { Event, Photo, SpecialEvent } from "@shared/schema";
 import { noelOfficesFor, tx } from "@/lib/noel";
 
+// Recteur du sanctuaire.
+export const RECTOR = "Abbé Amaury Brillet";
+
 export const CONTACT = {
   addressLine1: "Place Notre-Dame",
   addressLine2: "56220 Rochefort-en-Terre",
@@ -118,6 +121,16 @@ export function pickEvents(events: Event[] | undefined, limit = 4): { list: Even
   if (upcoming.length > 0) return { list: upcoming.slice(0, limit).map((x) => x.e), upcoming: true };
   const recent = withDate.sort((a, b) => b.start - a.start).slice(0, limit).map((x) => x.e);
   return { list: recent, upcoming: false };
+}
+
+// All events split into upcoming/ongoing (soonest first) and past (most recent first).
+export function splitEvents(events: Event[] | undefined): { upcoming: Event[]; past: Event[] } {
+  if (!events) return { upcoming: [], past: [] };
+  const today = startOfToday().getTime();
+  const dated = events.filter((e) => !Number.isNaN(eventStart(e).getTime()));
+  const upcoming = dated.filter((e) => atMidnight(eventEnd(e)).getTime() >= today).sort((a, b) => eventStart(a).getTime() - eventStart(b).getTime());
+  const past = dated.filter((e) => atMidnight(eventEnd(e)).getTime() < today).sort((a, b) => eventStart(b).getTime() - eventStart(a).getTime());
+  return { upcoming, past };
 }
 
 // The nearest upcoming (or ongoing) event flagged "featured" in the admin, if any.

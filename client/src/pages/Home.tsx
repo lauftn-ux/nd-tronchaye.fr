@@ -7,7 +7,8 @@ import { useReveal } from "@/hooks/use-reveal";
 import { em } from "@/lib/em";
 import { multiline, SectionHead } from "@/components/site/Blocks";
 import { NoelHeroCard } from "@/components/site/Noel";
-import { CONTACT, HOME_SCHEDULE, excerpt, formatEventRange, longRange, pickEvents, pickFeatured, useEvents } from "@/lib/site-data";
+import { NewsCard } from "@/components/site/NewsCard";
+import { CONTACT, HOME_SCHEDULE, excerpt, longRange, pickEvents, pickFeatured, useEvents } from "@/lib/site-data";
 
 function scrollToHash() {
   const hash = window.location.hash;
@@ -21,8 +22,9 @@ export default function Home() {
   const { language } = useLanguage();
   const [location] = useLocation();
   const { data: events, isLoading } = useEvents();
-  const { list: eventList, upcoming } = pickEvents(events, 4);
   const featured = pickFeatured(events);
+  // Actualités de l'accueil : sans l'événement déjà mis « À la une » juste au-dessus.
+  const { list: newsList, upcoming } = pickEvents(events?.filter((e) => e.id !== featured?.id), 3);
 
   useReveal([events, language]);
 
@@ -81,6 +83,27 @@ export default function Home() {
         </section>
       )}
 
+      <section className="news" id="actualites" aria-labelledby="news-title">
+        <div className="inner">
+          <div className="news-head reveal">
+            <div>
+              <div className="eyebrow leading">{upcoming ? t("site.news.eyebrow") : t("site.news.recentEyebrow")}</div>
+              <h2 id="news-title">{em(t("site.news.title"))}</h2>
+              <p>{t("site.news.text")}</p>
+            </div>
+            <div className="news-actions">
+              <Link href="/actualites" className="btn-gold">{t("site.news.all")}</Link>
+              <Link href="/calendar" className="more">{t("site.news.calendar")}</Link>
+            </div>
+          </div>
+          <div className="news-grid">
+            {isLoading && [0, 1, 2].map((i) => <div key={i} className="sk" style={{ height: 380 }} />)}
+            {!isLoading && newsList.length === 0 && <p className="empty-note">{t("site.news.empty")}</p>}
+            {newsList.map((ev) => <NewsCard key={ev.id} ev={ev} lang={language} past={!upcoming} />)}
+          </div>
+        </div>
+      </section>
+
       <section className="welcome">
         <blockquote className="reveal">{em(t("site.welcome.quote"))}</blockquote>
         <cite className="reveal"><b>{t("site.welcome.citeName")}</b>{t("site.welcome.citeRole")}</cite>
@@ -131,33 +154,6 @@ export default function Home() {
             <p>{t("site.tri.c3.text")}</p>
             <span className="more">{t("site.tri.c3.more")}</span>
           </Link>
-        </div>
-      </section>
-
-      <section className="events" id="events">
-        <div className="inner">
-          <SectionHead
-            eyebrow={upcoming ? t("site.events.eyebrowUpcoming") : t("site.events.eyebrowPast")}
-            title={upcoming ? t("site.events.titleUpcoming") : t("site.events.titlePast")}
-          />
-          <div className="events-list">
-            {isLoading && [0, 1, 2].map((i) => <div key={i} className="event-row"><div className="sk" style={{ height: 22, width: 90 }} /><div className="sk" style={{ height: 22, width: "60%" }} /><div /><div /></div>)}
-            {!isLoading && eventList.length === 0 && <p className="empty-note">{t("site.events.empty")}</p>}
-            {eventList.map((ev) => {
-              const d = formatEventRange(ev, language);
-              return (
-                <Link key={ev.id} href={`/events/${ev.id}`} className="event-row reveal">
-                  <div className="date">{d.main}<small>{d.sub}</small></div>
-                  <div className="title">{ev.title}<small>{ev.description.length > 110 ? ev.description.slice(0, 110).trimEnd() + "…" : ev.description}</small></div>
-                  <div className="hour">{ev.time}</div>
-                  <div className="go">{t("site.events.details")}</div>
-                </Link>
-              );
-            })}
-          </div>
-          <div className="center reveal">
-            <Link href="/calendar" className="btn-ghost">{t("site.events.all")}</Link>
-          </div>
         </div>
       </section>
 

@@ -1,28 +1,10 @@
-import { useState, type FormEvent } from "react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
-import { apiRequest } from "@/lib/queryClient";
-import { CONTACT } from "@/lib/site-data";
+import { CONTACT, RECTOR } from "@/lib/site-data";
 import LangSwitch from "./LangSwitch";
 
 export default function SiteFooter() {
   const { t } = useTranslation();
-  const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "busy" | "ok" | "err">("idle");
-
-  async function subscribe(e: FormEvent) {
-    e.preventDefault();
-    if (!email) return;
-    setState("busy");
-    try {
-      await apiRequest("POST", "/api/subscribe", { email });
-      setState("ok");
-      setEmail("");
-    } catch {
-      setState("err");
-    }
-  }
-
   return (
     <footer className="site-footer">
       <div className="foot-grid">
@@ -38,6 +20,7 @@ export default function SiteFooter() {
         </div>
         <div>
           <h5>{t("site.footer.col1")}</h5>
+          <Link href="/actualites">{t("site.nav.news")}</Link>
           <Link href="/histoire">{t("site.nav.history")}</Link>
           <Link href="/horaires">{t("site.nav.schedule")}</Link>
           <Link href="/calendar">{t("site.nav.calendar")}</Link>
@@ -49,22 +32,10 @@ export default function SiteFooter() {
           <Link href="/contact?motif=intention">{t("site.footer.intentions")}</Link>
           <Link href="/#don">{t("site.footer.donate")}</Link>
           <Link href="/contact">{t("site.nav.contact")}</Link>
-          <form className="foot-news" onSubmit={subscribe}>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={t("site.footer.newsletterPlaceholder")}
-              aria-label={t("site.footer.newsletter")}
-            />
-            <button type="submit" disabled={state === "busy"}>{t("site.footer.subscribe")}</button>
-          </form>
-          {state === "ok" && <p className="foot-news-msg">{t("site.footer.subscribed")}</p>}
-          {state === "err" && <p className="foot-news-msg">{t("site.footer.subscribeError")}</p>}
         </div>
         <div>
           <h5>{t("site.footer.col3")}</h5>
+          <p className="foot-line">{t("site.footer.rector")} {RECTOR}</p>
           <p className="foot-line">{CONTACT.addressLine1}<br />{CONTACT.addressLine2}</p>
           <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a>
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
@@ -72,7 +43,10 @@ export default function SiteFooter() {
       </div>
       <div className="copy-foot">
         <span>{t("site.footer.copyright", { year: new Date().getFullYear() })}</span>
-        <span>{t("site.footer.legal")}</span>
+        <span style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
+          <Link href="/mentions-legales">{t("site.footer.legal")}</Link>
+          <Link href="/confidentialite">{t("site.footer.privacy")}</Link>
+        </span>
         <span style={{ display: "flex", gap: 24, alignItems: "center" }}>
           <LangSwitch />
           <Link href="/admin-login" style={{ opacity: .6 }}>{t("site.footer.admin")}</Link>
