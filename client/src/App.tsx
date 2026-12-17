@@ -10,6 +10,7 @@ import { AuthProvider } from "./hooks/use-auth";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
+import { NoelBanner, useNoelActive } from "@/components/site/Noel";
 import Home from "@/pages/Home";
 import History from "@/pages/History";
 import Schedule from "@/pages/Schedule";
@@ -44,6 +45,7 @@ function PublicRouter() {
 function AppLayout() {
   const [location] = useLocation();
   const isAdminRoute = location.startsWith("/admin");
+  const noel = useNoelActive();
 
   useEffect(() => {
     document.body.classList.toggle("ndt-body", !isAdminRoute);
@@ -65,7 +67,8 @@ function AppLayout() {
   }
 
   return (
-    <div className="ndt">
+    <div className={noel ? "ndt noel-on" : "ndt"}>
+      <NoelBanner />
       <SiteNav />
       <main>
         <PublicRouter />

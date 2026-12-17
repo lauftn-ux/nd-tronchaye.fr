@@ -844,3 +844,94 @@ footer.site-footer {
   .foot-grid { grid-template-columns: 1fr; }
   .brand .brand-txt small { display: none; }
 }
+
+/* ==========================================================================
+   Noël 2026 (bandeau, encart d'accueil, bloc horaires) : voir lib/noel.ts.
+   Tout disparaît seul après le 26 décembre (classe .noel-on retirée).
+   ========================================================================== */
+.ndt .noel-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 55; height: 38px;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 0 16px;
+  background: var(--ink); color: var(--paper);
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 400;
+  white-space: nowrap; overflow: hidden;
+  transition: background .3s;
+}
+.ndt .noel-banner:hover { background: var(--slate); }
+.noel-banner .star { color: var(--gold-l); font-size: 12px; }
+.noel-banner .short { display: none; }
+.noel-banner .cta { color: var(--gold-l); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.ndt.noel-on .nav { top: 38px; }
+.ndt.noel-on .subhead { padding-top: 218px; }
+.ndt.noel-on .plain-page { padding-top: 148px; }
+
+.noel-card {
+  display: block; max-width: 520px; margin-bottom: 34px;
+  padding: 20px 24px 18px;
+  background: rgba(28,31,33,.55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(201,169,97,.55);
+  color: #fff;
+  transition: background .3s, border-color .3s;
+}
+.noel-card:hover { background: rgba(28,31,33,.7); border-color: var(--gold-l); }
+.noel-card-title {
+  font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400;
+  font-size: 26px; line-height: 1.1; color: var(--gold-l); margin-bottom: 12px;
+}
+.noel-card-row { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.14); align-items: baseline; }
+.noel-card-row .day { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.75); white-space: nowrap; }
+.noel-card-row .offices { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 14.5px; line-height: 1.45; color: rgba(255,255,255,.92); }
+.noel-card-row .offices b { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 19px; color: #fff; margin-right: 4px; }
+.noel-card-cta { margin-top: 10px; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-l); font-weight: 500; }
+.ndt.noel-on .hero p.lede { display: none; }
+.ndt.noel-on .hero .content { padding-top: 160px; }
+@media (min-width: 901px) and (max-height: 860px) {
+  .ndt.noel-on .hero h1 { font-size: clamp(44px, 6vw, 84px); margin-bottom: 26px; }
+  .ndt.noel-on .hero .content { padding-bottom: 70px; }
+}
+
+.noel { background: var(--slate); color: var(--paper); padding: 90px 32px 80px; scroll-margin-top: 110px; }
+.noel-inner { max-width: var(--maxw); margin: 0 auto; }
+.noel-head { margin-bottom: 48px; }
+.noel-head .eyebrow { color: var(--gold-l); margin-bottom: 18px; }
+.noel-head h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(36px, 4.4vw, 58px); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+.noel-head h2 em { color: var(--gold-l); }
+.noel-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; }
+.noel-grid[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.noel-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.noel-grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+.noel-day { padding-top: 22px; border-top: 1px solid var(--gold-l); }
+.noel-day .t { font-size: 10.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-l); font-weight: 500; margin-bottom: 8px; }
+.noel-day h3 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 25px; line-height: 1.15; margin-bottom: 14px; }
+.noel-day .item { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(242,239,232,.14); }
+.noel-day .item .h { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: rgba(242,239,232,.85); white-space: nowrap; }
+.noel-day .item .d { font-size: 14.5px; line-height: 1.4; color: rgba(242,239,232,.85); }
+.noel-day .item .d small { display: block; font-size: 12px; color: rgba(242,239,232,.6); margin-top: 3px; }
+.noel-day .item.hl .h { color: var(--gold-l); font-weight: 500; }
+.noel-day .item.hl .d { color: #fff; font-weight: 400; }
+.noel-note { margin-top: 36px; font-size: 14px; line-height: 1.7; color: rgba(242,239,232,.72); max-width: 720px; }
+
+@media (max-width: 1100px) {
+  .noel-grid, .noel-grid[data-count="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .noel-banner { font-size: 10px; letter-spacing: .16em; gap: 10px; }
+  .noel-banner .long { display: none; }
+  .noel-banner .short { display: inline; }
+  .ndt.noel-on .subhead { padding-top: 178px; }
+  .ndt.noel-on .plain-page { padding-top: 148px; }
+  .ndt.noel-on .hero .content { padding-top: 150px; }
+  .noel-card { padding: 16px 18px 14px; margin-bottom: 26px; }
+  .noel-card-title { font-size: 23px; margin-bottom: 8px; }
+  .noel-card-row { grid-template-columns: 78px 1fr; gap: 10px; padding: 7px 0; }
+  .noel-card-row .day { white-space: normal; line-height: 1.5; font-size: 10px; letter-spacing: .16em; }
+  .noel-card-row .offices { font-size: 13.5px; gap: 0 12px; }
+  .noel-card-row .offices b { font-size: 17px; }
+  .noel { padding: 60px 18px; }
+  .noel-head { margin-bottom: 32px; }
+}
+@media (max-width: 620px) {
+  .noel-grid, .noel-grid[data-count] { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}

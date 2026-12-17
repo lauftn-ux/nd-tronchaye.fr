@@ -5,6 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useReveal } from "@/hooks/use-reveal";
 import { em } from "@/lib/em";
 import { Subhead, SectionHead } from "@/components/site/Blocks";
+import { NoelSchedule } from "@/components/site/Noel";
 import { ADORATION, CONFESSIONS, CONTACT, SUNDAY_MASS, WEEKDAY_MASSES, splitFreeDate, useSpecialEvents, type ScheduleRow } from "@/lib/site-data";
 
 function Category({ title, rows, note }: { title: string; rows: ScheduleRow[]; note: string }) {
@@ -40,6 +41,8 @@ export default function Schedule() {
       </Helmet>
 
       <Subhead eyebrow={t("site.schedule.page.eyebrow")} title={t("site.schedule.page.title")} lede={t("site.schedule.page.lede")} />
+
+      <NoelSchedule />
 
       <section className="reg">
         <div className="reg-head reveal">

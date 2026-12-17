@@ -87,14 +87,14 @@ export default function Calendar() {
 
                 <div className="cal-regular">
                   <div className="k">{t("site.calendar.regularTitle")}</div>
-                  {regularCelebrations(date).length === 0 ? (
+                  {regularCelebrations(date, language).length === 0 ? (
                     <p className="empty-note" style={{ padding: "6px 0 0" }}>{t("site.calendar.noRegular")}</p>
                   ) : (
-                    regularCelebrations(date).map((c, i) => (
+                    regularCelebrations(date, language).map((c, i) => (
                       <div className="item" key={i}>
                         <div className="d">
-                          {t(`site.schedule.${c.type}`)}
-                          {c.note && <small>{t(`site.schedule.${c.note}`)}</small>}
+                          {c.text ?? t(`site.schedule.${c.type}`)}
+                          {c.noteText ? <small>{c.noteText}</small> : c.note && <small>{t(`site.schedule.${c.note}`)}</small>}
                         </div>
                         <div className="h">{c.time}</div>
                       </div>

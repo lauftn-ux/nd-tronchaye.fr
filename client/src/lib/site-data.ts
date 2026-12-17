@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import type { Event, Photo, SpecialEvent } from "@shared/schema";
+import { noelOfficesFor, tx } from "@/lib/noel";
 
 export const CONTACT = {
   addressLine1: "Place Notre-Dame",
@@ -47,7 +48,10 @@ export const HOME_SCHEDULE: ScheduleRow[] = [
 ];
 
 // Regular celebrations for a given calendar day (i18n keys under site.schedule.*).
-export function regularCelebrations(d: Date): { type: string; time: string; note?: string }[] {
+// `text` = libellé déjà traduit (jours de fête, voir lib/noel.ts), sinon `type` est une clé i18n.
+export function regularCelebrations(d: Date, lang = "fr"): { type: string; time: string; note?: string; text?: string; noteText?: string }[] {
+  const noel = noelOfficesFor(d);
+  if (noel) return noel.map((o) => ({ type: "", time: tx(o.time, lang), text: tx(o.label, lang), noteText: o.note ? tx(o.note, lang) : undefined }));
   const dow = d.getDay(); // 0 = Sunday
   const nth = Math.ceil(d.getDate() / 7);
   const out: { type: string; time: string; note?: string }[] = [];
