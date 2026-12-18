@@ -51,7 +51,6 @@ export const NOEL_DAYS: NoelDay[] = [
     short: { fr: "Jeu 24", en: "Thu 24", de: "Do 24." },
     title: { fr: "Nuit de Noël", en: "Christmas Night", de: "Heilige Nacht" },
     offices: [
-      { time: "18h00", label: MASS },
       { time: "23h30", label: { fr: "Veillée de Noël", en: "Christmas vigil", de: "Weihnachtsvigil" }, highlight: true },
       { time: { fr: "Minuit", en: "Midnight", de: "Mitternacht" }, label: { fr: "Messe de la Nuit", en: "Midnight Mass", de: "Christmette" }, highlight: true },
     ],
